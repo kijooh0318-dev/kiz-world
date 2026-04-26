@@ -11,6 +11,7 @@ services:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - GITHUB_TOKEN=${GITHUB_TOKEN}
       - AI_API_KEY=${AI_API_KEY}
+      - PM_MODE=${PM_MODE}
     volumes:
       # DooD: 호스트의 Docker 소켓을 공유하여 컨테이너 내부에서 docker run 호춣 가능하게 함
       - /var/run/docker.sock:/var/run/docker.sock
