@@ -1,0 +1,3 @@
+[submodule "kiz-agent"]
+	path = kiz-agent
+	url = https://github.com/kijooh0318-dev/kiz-agent.git

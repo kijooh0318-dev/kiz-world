@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  pm-bot:
+    build:
+      context: ./kiz-agent
+      dockerfile: Dockerfile
+    container_name: devkiz-pm-bot
+    restart: always
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - AI_API_KEY=${AI_API_KEY}
+    volumes:
+      # DooD: 호스트의 Docker 소켓을 공유하여 컨테이너 내부에서 docker run 호춣 가능하게 함
+      - /var/run/docker.sock:/var/run/docker.sock
+      # 소스 코드 및 배포 설정 마운트
+      - ./kiz-agent:/app
+      - ./developer:/app/deployment/developer
+    command: ["python", "main.py"]
+
+  # 우리만의 커스텀 이미지를 보관할 Private Registry
+  registry:
+    image: registry:2
+    container_name: devkiz-registry
+    restart: always
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./registry_data:/var/lib/registry

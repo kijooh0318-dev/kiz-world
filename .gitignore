@@ -1,0 +1,7 @@
+.env
+registry_data/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.DS_Store
